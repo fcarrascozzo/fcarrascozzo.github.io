@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR"
+  data-title-en="Fernando Dias Carrascozzo | Flutter and Java Developer"
+  data-og-title-en="Fernando Dias Carrascozzo | Flutter and Java Developer"
+  data-desc-en="Portfolio of Fernando Dias Carrascozzo, Flutter and Java developer, software engineer with a degree from UniCesumar."
+  data-og-desc-en="Flutter apps, Java systems and the Tideline package. Engineering notes on real technical decisions.">
 
 <head>
   <meta charset="UTF-8">
@@ -10,15 +14,15 @@
   <meta name="author" content="Fernando Dias Carrascozzo">
   <meta name="theme-color" content="#0a0b10">
   <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://fcarrascozzo.github.io/">
+  <link rel="canonical" href="https://fcarrascozzo.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fernando Dias Carrascozzo">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:url" content="https://fcarrascozzo.github.io/">
+  <meta property="og:url" content="https://fcarrascozzo.dev/">
   <meta property="og:title" content="Fernando Dias Carrascozzo | Programador Flutter e Java">
   <meta property="og:description"
     content="Apps Flutter, sistemas Java e o pacote Tideline. Notas de engenharia sobre decisões técnicas reais.">
-  <meta property="og:image" content="https://fcarrascozzo.github.io/img/og-image.png">
+  <meta property="og:image" content="https://fcarrascozzo.dev/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Fernando Dias Carrascozzo, programador Flutter e Java">
@@ -26,15 +30,15 @@
   <meta name="twitter:title" content="Fernando Dias Carrascozzo | Programador Flutter e Java">
   <meta name="twitter:description"
     content="Apps Flutter, sistemas Java e o pacote Tideline. Notas de engenharia sobre decisões técnicas reais.">
-  <meta name="twitter:image" content="https://fcarrascozzo.github.io/img/og-image.png">
+  <meta name="twitter:image" content="https://fcarrascozzo.dev/img/og-image.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Fernando Dias Carrascozzo",
-    "url": "https://fcarrascozzo.github.io/",
-    "image": "https://fcarrascozzo.github.io/img/fernando.jpg",
+    "url": "https://fcarrascozzo.dev/",
+    "image": "https://fcarrascozzo.dev/img/fernando.jpg",
     "jobTitle": "Programador Flutter e Java",
     "description": "Programador Flutter e Java, engenheiro de software formado pela UniCesumar e autor do pacote Tideline.",
     "worksFor": {
@@ -70,10 +74,11 @@
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="js/main.js" defer></script>
+  <script src="js/i18n.js" defer></script>
 </head>
 
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo" data-i18n="skip.link">Pular para o conteúdo</a>
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -83,14 +88,18 @@
       <span class="menu-toggle__bar"></span>
       <span class="menu-toggle__bar"></span>
     </button>
-    <nav class="site-nav" id="menu" aria-label="Principal">
-      <a class="site-nav__link" href="#sobre">Sobre</a>
-      <a class="site-nav__link" href="#habilidades">Habilidades</a>
-      <a class="site-nav__link" href="#projetos">Projetos</a>
-      <a class="site-nav__link" href="#ia">IA</a>
-      <a class="site-nav__link" href="#notas">Notas</a>
-      <a class="site-nav__link" href="#experiencia">Experiência</a>
-      <a class="site-nav__link site-nav__link--cta" href="#contato">Contato</a>
+    <nav class="site-nav" id="menu" aria-label="Principal" data-i18n-attr="aria-label:nav.label">
+      <a class="site-nav__link" href="#sobre" data-i18n="nav.about">Sobre</a>
+      <a class="site-nav__link" href="#habilidades" data-i18n="nav.skills">Habilidades</a>
+      <a class="site-nav__link" href="#projetos" data-i18n="nav.projects">Projetos</a>
+      <a class="site-nav__link" href="#ia" data-i18n="nav.ai">IA</a>
+      <a class="site-nav__link" href="#notas" data-i18n="nav.notes">Notas</a>
+      <a class="site-nav__link" href="#experiencia" data-i18n="nav.experience">Experiência</a>
+      <a class="site-nav__link site-nav__link--cta" href="#contato" data-i18n="nav.contact">Contato</a>
+      <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.switch">
+        <button class="lang-switch__option" type="button" data-lang-option="pt-BR">PT</button>
+        <button class="lang-switch__option" type="button" data-lang-option="en">EN</button>
+      </div>
     </nav>
   </header>
 
@@ -98,18 +107,20 @@
     <section class="hero" id="inicio" aria-labelledby="inicio-titulo">
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="container hero__content">
-        <p class="hero__eyebrow">Olá, eu sou</p>
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow">Olá, eu sou</p>
         <h1 class="hero__title" id="inicio-titulo">Fernando Dias Carrascozzo<span class="hero__title-dot"
             aria-hidden="true">.</span></h1>
-        <p class="hero__role">Eu sou <span class="visually-hidden">programador Flutter e Java</span><span
-            class="hero__typing" data-typing aria-hidden="true"
+        <p class="hero__role"><span data-i18n="hero.iam">Eu sou</span> <span class="visually-hidden"
+            data-i18n="hero.role">programador Flutter e Java</span><span class="hero__typing" data-typing
+            aria-hidden="true"
             data-phrases='["programador Flutter e Java", "engenheiro de software", "eterno aprendiz"]'>programador
             Flutter e Java</span><span class="hero__cursor" aria-hidden="true">|</span></p>
-        <p class="hero__lead">Programador na Glass Group, em Apucarana (PR). Construo apps Flutter e sistemas Java que
-          rodam em produção, no Android e no iOS, e escrevo notas sobre as decisões técnicas dos meus projetos.</p>
+        <p class="hero__lead" data-i18n="hero.lead">Programador na Glass Group, em Apucarana (PR). Construo apps Flutter e
+          sistemas Java que rodam em produção, no Android e no iOS, e escrevo notas sobre as decisões técnicas dos meus
+          projetos.</p>
         <div class="hero__actions">
-          <a class="button button--primary" href="#projetos">Ver projetos</a>
-          <a class="button button--ghost" href="#notas">Ler as notas</a>
+          <a class="button button--primary" href="#projetos" data-i18n="hero.projects">Ver projetos</a>
+          <a class="button button--ghost" href="#notas" data-i18n="hero.notes">Ler as notas</a>
         </div>
         <ul class="hero__links">
           <li><a href="https://github.com/fcarrascozzo" target="_blank" rel="noopener">GitHub</a></li>
@@ -118,45 +129,47 @@
           <li><a href="https://pub.dev/packages/tideline" target="_blank" rel="noopener">pub.dev</a></li>
         </ul>
       </div>
-      <a class="hero__scroll" href="#sobre" aria-label="Ir para a seção Sobre mim">↓</a>
+      <a class="hero__scroll" href="#sobre" aria-label="Ir para a seção Sobre mim"
+        data-i18n-attr="aria-label:hero.scroll">↓</a>
     </section>
 
     <section class="section" id="sobre" aria-labelledby="sobre-titulo">
       <div class="container">
         <header class="section__header reveal">
-          <h2 class="section__title" id="sobre-titulo">Sobre mim</h2>
+          <h2 class="section__title" id="sobre-titulo" data-i18n="about.title">Sobre mim</h2>
         </header>
         <div class="about reveal">
           <div class="about__text">
-            <p>Sou programador na Glass Group desde 2023, onde aplico SQLite, POO, MVC, Java e Flutter na construção de
-              sistemas que rodam em produção. Antes disso passei pelo suporte técnico da MMexpress, e essa experiência
-              me deu uma visão prática de como o usuário realmente sofre com o software.</p>
-            <p>O sistema em que mais mexo no dia a dia é o <strong>PowerGO</strong>, em Flutter e Java. Também fiz o app
-              da Cresol Empreendedorismo e o Recigo, da mesma família do PowerGO.</p>
-            <p>Sou formado em Engenharia de Software pela UniCesumar. Fora do trabalho, publiquei o
+            <p data-i18n="about.p1">Sou programador na Glass Group desde 2023, onde aplico SQLite, POO, MVC, Java e
+              Flutter na construção de sistemas que rodam em produção. Antes disso passei pelo suporte técnico da
+              MMexpress, e essa experiência me deu uma visão prática de como o usuário realmente sofre com o software.
+            </p>
+            <p data-i18n="about.p2">O sistema em que mais mexo no dia a dia é o <strong>PowerGO</strong>, em Flutter e
+              Java. Também fiz o app da Cresol Empreendedorismo e o Recigo, da mesma família do PowerGO.</p>
+            <p data-i18n="about.p3">Sou formado em Engenharia de Software pela UniCesumar. Fora do trabalho, publiquei o
               <strong>Tideline</strong>, um pacote Dart de sincronização offline-first, e registro nas <a
                 class="link-inline" href="#notas">notas</a> as decisões técnicas que tomei nele.
             </p>
           </div>
           <div class="about__side">
             <img class="avatar" src="img/fernando.jpg" width="460" height="460" alt="Foto de Fernando Dias Carrascozzo"
-              loading="lazy" decoding="async">
+              data-i18n-attr="alt:about.photo" loading="lazy" decoding="async">
             <ul class="stats">
               <li class="panel panel--interactive stat">
                 <strong class="stat__value" data-count-to="6">6</strong>
-                <span class="stat__label">Anos na área, desde 2020</span>
+                <span class="stat__label" data-i18n="stat.years">Anos na área, desde 2020</span>
               </li>
               <li class="panel panel--interactive stat">
                 <strong class="stat__value" data-count-to="3">3</strong>
-                <span class="stat__label">Sistemas em produção</span>
+                <span class="stat__label" data-i18n="stat.systems">Sistemas em produção</span>
               </li>
               <li class="panel panel--interactive stat">
                 <strong class="stat__value" data-count-to="2">2</strong>
-                <span class="stat__label">Plataformas: Android e iOS</span>
+                <span class="stat__label" data-i18n="stat.platforms">Plataformas: Android e iOS</span>
               </li>
               <li class="panel panel--interactive stat">
                 <strong class="stat__value" data-count-to="1">1</strong>
-                <span class="stat__label">Pacote publicado no pub.dev</span>
+                <span class="stat__label" data-i18n="stat.package">Pacote publicado no pub.dev</span>
               </li>
             </ul>
           </div>
@@ -167,7 +180,7 @@
     <section class="section section--alt" id="habilidades" aria-labelledby="habilidades-titulo">
       <div class="container">
         <header class="section__header reveal">
-          <h2 class="section__title" id="habilidades-titulo">Habilidades</h2>
+          <h2 class="section__title" id="habilidades-titulo" data-i18n="skills.title">Habilidades</h2>
         </header>
         <div class="skills">
           <article class="panel skill-group reveal">
@@ -185,26 +198,26 @@
               <li class="chip">Java</li>
               <li class="chip">JSF</li>
               <li class="chip">API REST</li>
-              <li class="chip">Arquitetura MVC</li>
-              <li class="chip">POO</li>
+              <li class="chip" data-i18n="skill.mvc">Arquitetura MVC</li>
+              <li class="chip" data-i18n="skill.oop">POO</li>
             </ul>
           </article>
           <article class="panel skill-group reveal">
-            <h3 class="skill-group__title">Dados e sincronização</h3>
+            <h3 class="skill-group__title" data-i18n="skills.data">Dados e sincronização</h3>
             <ul class="chips">
               <li class="chip">SQLite</li>
               <li class="chip">Drift</li>
               <li class="chip">Offline-first</li>
-              <li class="chip">Idempotência</li>
+              <li class="chip" data-i18n="skill.idempotency">Idempotência</li>
             </ul>
           </article>
           <article class="panel skill-group reveal">
-            <h3 class="skill-group__title">Prática</h3>
+            <h3 class="skill-group__title" data-i18n="skills.practice">Prática</h3>
             <ul class="chips">
               <li class="chip">Git</li>
-              <li class="chip">Testes automatizados</li>
+              <li class="chip" data-i18n="skill.tests">Testes automatizados</li>
               <li class="chip">TDD</li>
-              <li class="chip">Suporte técnico</li>
+              <li class="chip" data-i18n="skill.support">Suporte técnico</li>
             </ul>
           </article>
         </div>
@@ -214,14 +227,15 @@
     <section class="section" id="projetos" aria-labelledby="projetos-titulo">
       <div class="container">
         <header class="section__header reveal">
-          <h2 class="section__title" id="projetos-titulo">Projetos</h2>
+          <h2 class="section__title" id="projetos-titulo" data-i18n="projects.title">Projetos</h2>
         </header>
 
         <div class="project-group">
           <header class="project-group__header reveal">
             <h3 class="project-group__title">Glass Group <a class="project-group__link"
                 href="https://glassgroup.com.br/" target="_blank" rel="noopener">glassgroup.com.br ↗</a></h3>
-            <p class="project-group__description">Empresa onde trabalho como programador desde 2023.</p>
+            <p class="project-group__description" data-i18n="projects.glass">Empresa onde trabalho como programador desde
+              2023.</p>
           </header>
 
           <p class="group-label reveal">Apps</p>
@@ -229,12 +243,12 @@
             <article class="panel panel--interactive card reveal">
               <div class="card__media">
                 <img class="card__icon" src="img/powergo-icon.webp" width="240" height="240" alt="Ícone do app PowerGO"
-                  loading="lazy" decoding="async">
+                  data-i18n-attr="alt:alt.powergoIcon" loading="lazy" decoding="async">
               </div>
               <div class="card__body">
                 <h4 class="card__title">PowerGO</h4>
-                <p class="card__text">O sistema em que mais trabalho na Glass Group. Aplicativo e backend usados em
-                  produção, com Flutter no app e Java no servidor.</p>
+                <p class="card__text" data-i18n="card.powergo">O sistema em que mais trabalho na Glass Group. Aplicativo
+                  e backend usados em produção, com Flutter no app e Java no servidor.</p>
                 <ul class="tags">
                   <li class="tag">Flutter</li>
                   <li class="tag">Java</li>
@@ -252,12 +266,13 @@
             <article class="panel panel--interactive card reveal">
               <div class="card__media">
                 <img class="card__icon" src="img/cresol-icon.webp" width="240" height="240"
-                  alt="Ícone do app Cresol Empreendedorismo" loading="lazy" decoding="async">
+                  alt="Ícone do app Cresol Empreendedorismo" data-i18n-attr="alt:alt.cresolIcon" loading="lazy"
+                  decoding="async">
               </div>
               <div class="card__body">
                 <h4 class="card__title">Cresol Empreendedorismo</h4>
-                <p class="card__text">App que desenvolvi na Glass Group para a Cresol, publicado na Play Store e na App
-                  Store. Feito em Flutter e Java, para Android e iOS.</p>
+                <p class="card__text" data-i18n="card.cresol">App que desenvolvi na Glass Group para a Cresol, publicado
+                  na Play Store e na App Store. Feito em Flutter e Java, para Android e iOS.</p>
                 <ul class="tags">
                   <li class="tag">Flutter</li>
                   <li class="tag">Java</li>
@@ -276,11 +291,12 @@
             <article class="panel panel--interactive card reveal">
               <div class="card__media">
                 <img class="card__icon" src="img/recigo-icon.png" width="256" height="256" alt="Ícone do app Recigo"
-                  loading="lazy" decoding="async">
+                  data-i18n-attr="alt:alt.recigoIcon" loading="lazy" decoding="async">
               </div>
               <div class="card__body">
                 <h4 class="card__title">Recigo</h4>
-                <p class="card__text">Produto da família PowerGO, construído sobre a mesma base tecnológica.</p>
+                <p class="card__text" data-i18n="card.recigo">Produto da família PowerGO, construído sobre a mesma base
+                  tecnológica.</p>
                 <ul class="tags">
                   <li class="tag">Flutter</li>
                   <li class="tag">Java</li>
@@ -295,39 +311,42 @@
             </article>
           </div>
 
-          <p class="group-label reveal">Sistemas web</p>
+          <p class="group-label reveal" data-i18n="projects.web">Sistemas web</p>
           <div class="card-grid">
             <article class="panel panel--interactive card reveal">
               <div class="card__media">
                 <img class="card__logo" src="img/powergo-logo.svg" width="2778" height="512" alt="Logo do PowerGO"
-                  loading="lazy" decoding="async">
+                  data-i18n-attr="alt:alt.powergoLogo" loading="lazy" decoding="async">
               </div>
               <div class="card__body">
                 <h4 class="card__title">PowerGO Web</h4>
-                <p class="card__text">Sistema web do PowerGO, o mesmo sistema do app, usado no navegador.</p>
+                <p class="card__text" data-i18n="card.powergoWeb">Sistema web do PowerGO, o mesmo sistema do app, usado
+                  no navegador.</p>
                 <ul class="tags">
                   <li class="tag">Java</li>
                   <li class="tag">Web</li>
                 </ul>
                 <ul class="card__links">
-                  <li><a href="https://powergo.com.br/" target="_blank" rel="noopener">Acessar ↗</a></li>
+                  <li><a href="https://powergo.com.br/" target="_blank" rel="noopener"><span
+                        data-i18n="link.open">Acessar ↗</span></a></li>
                 </ul>
               </div>
             </article>
             <article class="panel panel--interactive card reveal">
               <div class="card__media">
                 <img class="card__logo" src="img/recigo-logo.svg" width="2077" height="512" alt="Logo do Recigo"
-                  loading="lazy" decoding="async">
+                  data-i18n-attr="alt:alt.recigoLogo" loading="lazy" decoding="async">
               </div>
               <div class="card__body">
                 <h4 class="card__title">Recigo Web</h4>
-                <p class="card__text">Sistema web do Recigo, da família PowerGO.</p>
+                <p class="card__text" data-i18n="card.recigoWeb">Sistema web do Recigo, da família PowerGO.</p>
                 <ul class="tags">
                   <li class="tag">Java</li>
                   <li class="tag">Web</li>
                 </ul>
                 <ul class="card__links">
-                  <li><a href="https://recigo.com.br/" target="_blank" rel="noopener">Acessar ↗</a></li>
+                  <li><a href="https://recigo.com.br/" target="_blank" rel="noopener"><span
+                        data-i18n="link.open">Acessar ↗</span></a></li>
                 </ul>
               </div>
             </article>
@@ -337,18 +356,19 @@
         <div class="project-group">
           <header class="project-group__header reveal">
             <h3 class="project-group__title">Open source</h3>
-            <p class="project-group__description">Projeto pessoal publicado.</p>
+            <p class="project-group__description" data-i18n="projects.personal">Projeto pessoal publicado.</p>
           </header>
           <div class="card-grid">
             <article class="panel panel--interactive card reveal">
               <div class="card__media card__media--cover">
-                <img class="card__cover" src="img/tideline-banner.png" width="900" height="225" alt="Banner do Tideline"
-                  loading="lazy" decoding="async">
+                <img class="card__cover" src="img/tideline-banner.png" width="900" height="225"
+                  alt="Banner do Tideline" data-i18n-attr="alt:alt.tidelineBanner" loading="lazy" decoding="async">
               </div>
               <div class="card__body">
                 <h4 class="card__title">Tideline</h4>
-                <p class="card__text">Motor de sincronização offline-first em Dart puro: outbox, relógios lógicos
-                  híbridos, resolução de conflitos e um simulador de rede com falhas. Publicado no pub.dev.</p>
+                <p class="card__text" data-i18n="card.tideline">Motor de sincronização offline-first em Dart puro:
+                  outbox, relógios lógicos híbridos, resolução de conflitos e um simulador de rede com falhas. Publicado
+                  no pub.dev.</p>
                 <ul class="tags">
                   <li class="tag">Dart</li>
                   <li class="tag">HLC</li>
@@ -357,8 +377,8 @@
                 </ul>
                 <ul class="card__links">
                   <li><a href="https://pub.dev/packages/tideline" target="_blank" rel="noopener">pub.dev ↗</a></li>
-                  <li><a href="https://github.com/fcarrascozzo/tideline" target="_blank" rel="noopener">Código ↗</a>
-                  </li>
+                  <li><a href="https://github.com/fcarrascozzo/tideline" target="_blank" rel="noopener"><span
+                        data-i18n="link.code">Código ↗</span></a></li>
                 </ul>
               </div>
             </article>
@@ -370,90 +390,88 @@
     <section class="section section--alt" id="ia" aria-labelledby="ia-titulo">
       <div class="container">
         <header class="section__header reveal">
-          <h2 class="section__title" id="ia-titulo">Tideline e IA: quem fez o quê</h2>
-          <p class="section__lead">O Tideline nasceu de uma necessidade que vi no trabalho: apps offline-first precisam
-            de sincronização confiável, e senti falta de uma solução reutilizável, isolada e bem testada para isso.
-            Decidi construí-la como pacote independente. Usei IA (Claude) para tirar dúvidas, gerar testes e apontar
-            possíveis falhas. A direção, as decisões e o código no repositório passaram por mim.</p>
+          <h2 class="section__title" id="ia-titulo" data-i18n="ai.title">Tideline e IA: quem fez o quê</h2>
+          <p class="section__lead" data-i18n="ai.lead">O Tideline nasceu de uma necessidade que vi no trabalho: apps
+            offline-first precisam de sincronização confiável, e senti falta de uma solução reutilizável, isolada e bem
+            testada para isso. Decidi construí-la como pacote independente. Usei IA (Claude) para tirar dúvidas, gerar
+            testes e apontar possíveis falhas. A direção, as decisões e o código no repositório passaram por mim.</p>
         </header>
         <div class="comparison">
           <article class="panel comparison__column comparison__column--mine reveal">
-            <h3 class="comparison__title">Minhas decisões</h3>
+            <h3 class="comparison__title" data-i18n="ai.mine">Minhas decisões</h3>
             <ul class="comparison__list">
-              <li><strong>O problema e o escopo.</strong> Parti de uma necessidade que vi no trabalho e decidi fazer um
-                motor de sync em Dart puro, sem depender de Flutter, de banco ou de servidor. Defini o que entra no MVP
-                e o que fica de fora.</li>
-              <li><strong>Cada decisão de design.</strong> Recebi alternativas com prós e contras e escolhi: UUID v7,
-                payload tipado por codec, adapters em repositórios separados, LWW por HLC.</li>
-              <li><strong>A virada da arquitetura.</strong> Usei o pacote num serviço real do trabalho e vi que o
-                <code>LocalStore</code> dono de tudo não servia a um banco tipado. Foi minha a decisão de separar
-                <code>Outbox</code> e <code>RecordStore</code> antes do 1.0.
-              </li>
-              <li><strong>Publicação e manutenção.</strong> Versionei, publiquei no pub.dev e registro o feedback de uso
-                real para as próximas versões.</li>
+              <li data-i18n="ai.m1"><strong>O problema e o escopo.</strong> Parti de uma necessidade que vi no trabalho e
+                decidi fazer um motor de sync em Dart puro, sem depender de Flutter, de banco ou de servidor. Defini o
+                que entra no MVP e o que fica de fora.</li>
+              <li data-i18n="ai.m2"><strong>Cada decisão de design.</strong> Recebi alternativas com prós e contras e
+                escolhi: UUID v7, payload tipado por codec, adapters em repositórios separados, LWW por HLC.</li>
+              <li data-i18n="ai.m3"><strong>A virada da arquitetura.</strong> Usei o pacote num serviço real do trabalho e
+                vi que o <code>LocalStore</code> dono de tudo não servia a um banco tipado. Foi minha a decisão de
+                separar <code>Outbox</code> e <code>RecordStore</code> antes do 1.0.</li>
+              <li data-i18n="ai.m4"><strong>Publicação e manutenção.</strong> Versionei, publiquei no pub.dev e registro
+                o feedback de uso real para as próximas versões.</li>
             </ul>
           </article>
           <article class="panel comparison__column comparison__column--process reveal">
-            <h3 class="comparison__title">Meu processo com a IA</h3>
+            <h3 class="comparison__title" data-i18n="ai.process">Meu processo com a IA</h3>
             <ul class="comparison__list">
-              <li><strong>Eu escrevi o código de <code>lib/</code> na mão.</strong> Quando me perdia, consultava a IA
-                para entender o conceito ou o caminho, e só seguia depois de entender.</li>
-              <li><strong>Eu verificava tudo.</strong> Rodei <code>dart format</code>, <code>dart test</code> e
-                <code>dart analyze</code> a cada passo e fiz os commits de código.
-              </li>
-              <li><strong>A IA ajudou em três frentes:</strong> explicou HLC, outbox e tombstones, escreveu os testes e
-                rodou auditorias que apontaram possíveis falhas. Eu avaliava cada apontamento e decidia o que corrigir,
-                como o <code>applyLocal</code> que sobrescrevia um registro mais novo.</li>
-              <li><strong>Documentação:</strong> README, CHANGELOG e a wiki interna foram redigidos pela IA a partir das
-                decisões que eu aprovei.</li>
+              <li data-i18n="ai.p1"><strong>Eu escrevi o código de <code>lib/</code> na mão.</strong> Quando me perdia,
+                consultava a IA para entender o conceito ou o caminho, e só seguia depois de entender.</li>
+              <li data-i18n="ai.p2"><strong>Eu verificava tudo.</strong> Rodei <code>dart format</code>,
+                <code>dart test</code> e <code>dart analyze</code> a cada passo e fiz os commits de código.</li>
+              <li data-i18n="ai.p3"><strong>A IA ajudou em três frentes:</strong> explicou HLC, outbox e tombstones,
+                escreveu os testes e rodou auditorias que apontaram possíveis falhas. Eu avaliava cada apontamento e
+                decidia o que corrigir, como o <code>applyLocal</code> que sobrescrevia um registro mais novo.</li>
+              <li data-i18n="ai.p4"><strong>Documentação:</strong> README, CHANGELOG e a wiki interna foram redigidos
+                pela IA a partir das decisões que eu aprovei.</li>
             </ul>
           </article>
         </div>
-        <p class="comparison__note reveal">Em resumo: usei IA do jeito que usaria um colega sênior paciente. Ela
-          acelerou meu aprendizado e o trabalho com testes, mas o resultado só existe porque eu decidi, digitei,
-          verifiquei e usei no trabalho.</p>
+        <p class="comparison__note reveal" data-i18n="ai.note">Em resumo: usei IA do jeito que usaria um colega sênior
+          paciente. Ela acelerou meu aprendizado e o trabalho com testes, mas o resultado só existe porque eu decidi,
+          digitei, verifiquei e usei no trabalho.</p>
       </div>
     </section>
 
     <section class="section" id="notas" aria-labelledby="notas-titulo">
       <div class="container">
         <header class="section__header reveal">
-          <h2 class="section__title" id="notas-titulo">Notas de engenharia</h2>
-          <p class="section__lead">Pequenos posts (TIL) sobre decisões técnicas reais que tomei construindo o Tideline.
-          </p>
+          <h2 class="section__title" id="notas-titulo" data-i18n="notes.title">Notas de engenharia</h2>
+          <p class="section__lead" data-i18n="notes.lead">Pequenos posts (TIL) sobre decisões técnicas reais que tomei
+            construindo o Tideline.</p>
         </header>
         <div class="note-grid">
           <article class="panel panel--interactive note reveal">
-            <time class="note__date" datetime="2026-11-29">29 nov. 2026</time>
-            <h3 class="note__title"><a class="note__link" href="notas/hlc-relogio-logico-hibrido.html">Por que o carimbo
-                do Tideline ordena como texto</a></h3>
-            <p class="note__excerpt">Formato do relógio lógico híbrido, limite de deriva e o que acontece nos casos de
-              borda.</p>
+            <time class="note__date" datetime="2026-11-29" data-i18n="note1.date">29 nov. 2026</time>
+            <h3 class="note__title"><a class="note__link" href="notas/hlc-relogio-logico-hibrido.html"
+                data-i18n="note1.title">Por que o carimbo do Tideline ordena como texto</a></h3>
+            <p class="note__excerpt" data-i18n="note1.excerpt">Formato do relógio lógico híbrido, limite de deriva e o
+              que acontece nos casos de borda.</p>
             <ul class="tags">
               <li class="tag">HLC</li>
               <li class="tag">Dart</li>
             </ul>
           </article>
           <article class="panel panel--interactive note reveal">
-            <time class="note__date" datetime="2026-12-03">3 dez. 2026</time>
-            <h3 class="note__title"><a class="note__link" href="notas/outbox-e-recordstore.html">Separei a outbox dos
-                registros depois de usar de verdade</a></h3>
-            <p class="note__excerpt">Um teste num app real mostrou que o LocalStore dono de tudo não servia a um banco
-              tipado.</p>
+            <time class="note__date" datetime="2026-12-03" data-i18n="note2.date">3 dez. 2026</time>
+            <h3 class="note__title"><a class="note__link" href="notas/outbox-e-recordstore.html"
+                data-i18n="note2.title">Separei a outbox dos registros depois de usar de verdade</a></h3>
+            <p class="note__excerpt" data-i18n="note2.excerpt">Um teste num app real mostrou que o LocalStore dono de
+              tudo não servia a um banco tipado.</p>
             <ul class="tags">
               <li class="tag">Outbox</li>
-              <li class="tag">Arquitetura</li>
+              <li class="tag" data-i18n="tag.architecture">Arquitetura</li>
             </ul>
           </article>
           <article class="panel panel--interactive note reveal">
-            <time class="note__date" datetime="2026-12-06">6 dez. 2026</time>
-            <h3 class="note__title"><a class="note__link" href="notas/lww-e-tombstones.html">Last-writer-wins e
-                tombstones: quem vence e como apagar</a></h3>
-            <p class="note__excerpt">Por que um delete precisa virar dado, e por que escrita com HLC igual não vence.
-            </p>
+            <time class="note__date" datetime="2026-12-06" data-i18n="note3.date">6 dez. 2026</time>
+            <h3 class="note__title"><a class="note__link" href="notas/lww-e-tombstones.html"
+                data-i18n="note3.title">Last-writer-wins e tombstones: quem vence e como apagar</a></h3>
+            <p class="note__excerpt" data-i18n="note3.excerpt">Por que um delete precisa virar dado, e por que escrita
+              com HLC igual não vence.</p>
             <ul class="tags">
               <li class="tag">CRDT</li>
-              <li class="tag">Conflitos</li>
+              <li class="tag" data-i18n="tag.conflicts">Conflitos</li>
             </ul>
           </article>
         </div>
@@ -463,7 +481,7 @@
     <section class="section section--alt" id="experiencia" aria-labelledby="experiencia-titulo">
       <div class="container">
         <header class="section__header reveal">
-          <h2 class="section__title" id="experiencia-titulo">Experiência e formação</h2>
+          <h2 class="section__title" id="experiencia-titulo" data-i18n="exp.title">Experiência e formação</h2>
         </header>
         <div class="experience">
           <div class="experience__jobs">
@@ -477,16 +495,16 @@
                   <p class="job__meta">Apucarana, PR · <a class="link-inline" href="https://glassgroup.com.br/"
                       target="_blank" rel="noopener">glassgroup.com.br</a></p>
                 </div>
-                <span class="badge badge--current">Atual</span>
+                <span class="badge badge--current" data-i18n="exp.current">Atual</span>
               </header>
               <div class="job__role">
                 <div class="job__role-header">
-                  <h4 class="job__role-title">Programador</h4>
-                  <span class="job__role-date">mai. 2023 — hoje</span>
+                  <h4 class="job__role-title" data-i18n="exp.glassRole">Programador</h4>
+                  <span class="job__role-date" data-i18n="exp.glassDate">mai. 2023 — hoje</span>
                 </div>
-                <p class="job__role-text">Desenvolvimento de sistemas com Flutter e Java, aplicando SQLite, POO, MVC e
-                  APIs REST. Atuo principalmente no PowerGO e entreguei apps como o da Cresol Empreendedorismo e o
-                  Recigo.</p>
+                <p class="job__role-text" data-i18n="exp.glassText">Desenvolvimento de sistemas com Flutter e Java,
+                  aplicando SQLite, POO, MVC e APIs REST. Atuo principalmente no PowerGO e entreguei apps como o da
+                  Cresol Empreendedorismo e o Recigo.</p>
                 <ul class="tags">
                   <li class="tag">Flutter</li>
                   <li class="tag">Java</li>
@@ -507,31 +525,34 @@
                   <p class="job__meta">Apucarana, PR · <a class="link-inline" href="https://mmexpress.com.br/"
                       target="_blank" rel="noopener">mmexpress.com.br</a></p>
                 </div>
-                <span class="badge">2 anos 7 meses</span>
+                <span class="badge" data-i18n="exp.mmDuration">2 anos 7 meses</span>
               </header>
               <div class="job__role">
                 <div class="job__role-header">
-                  <h4 class="job__role-title">Suporte técnico</h4>
-                  <span class="job__role-date">jul. 2021 — mai. 2023</span>
+                  <h4 class="job__role-title" data-i18n="exp.supportRole">Suporte técnico</h4>
+                  <span class="job__role-date" data-i18n="exp.supportDate">jul. 2021 — mai. 2023</span>
                 </div>
-                <p class="job__role-text">Atendimento e resolução de problemas de clientes, com visão prática de como o
-                  software é usado no dia a dia.</p>
+                <p class="job__role-text" data-i18n="exp.supportText">Atendimento e resolução de problemas de clientes,
+                  com visão prática de como o software é usado no dia a dia.</p>
               </div>
               <div class="job__role">
                 <div class="job__role-header">
-                  <h4 class="job__role-title">Estagiário</h4>
-                  <span class="job__role-date">nov. 2020 — jul. 2021</span>
+                  <h4 class="job__role-title" data-i18n="exp.internRole">Estagiário</h4>
+                  <span class="job__role-date" data-i18n="exp.internDate">nov. 2020 — jul. 2021</span>
                 </div>
-                <p class="job__role-text">Primeiro contato profissional com tecnologia, em meio período.</p>
+                <p class="job__role-text" data-i18n="exp.internText">Primeiro contato profissional com tecnologia, em
+                  meio período.</p>
               </div>
             </article>
           </div>
           <aside class="panel education reveal" aria-labelledby="formacao-titulo">
-            <span class="education__label">Formação</span>
-            <h3 class="education__title" id="formacao-titulo">Bacharelado em Engenharia de Software</h3>
-            <p class="education__meta">UniCesumar · Concluído em dez. 2025 · Colação de grau em mar. 2026</p>
-            <p class="education__text">Base em algoritmos, banco de dados, arquitetura e engenharia de software,
-              aplicada no trabalho e no Tideline.</p>
+            <span class="education__label" data-i18n="edu.label">Formação</span>
+            <h3 class="education__title" id="formacao-titulo" data-i18n="edu.title">Bacharelado em Engenharia de
+              Software</h3>
+            <p class="education__meta" data-i18n="edu.meta">UniCesumar · Concluído em dez. 2025 · Colação de grau em mar.
+              2026</p>
+            <p class="education__text" data-i18n="edu.text">Base em algoritmos, banco de dados, arquitetura e engenharia
+              de software, aplicada no trabalho e no Tideline.</p>
           </aside>
         </div>
       </div>
@@ -540,8 +561,9 @@
     <section class="section" id="contato" aria-labelledby="contato-titulo">
       <div class="container container--narrow">
         <header class="section__header section__header--center reveal">
-          <h2 class="section__title" id="contato-titulo">Vamos conversar?</h2>
-          <p class="section__lead">Aberto a boas conversas sobre Flutter, Java e sincronização offline.</p>
+          <h2 class="section__title" id="contato-titulo" data-i18n="contact.title">Vamos conversar?</h2>
+          <p class="section__lead" data-i18n="contact.lead">Aberto a boas conversas sobre Flutter, Java e sincronização
+            offline.</p>
         </header>
         <div class="contact-grid reveal">
           <a class="panel panel--interactive contact-card" href="https://www.linkedin.com/in/fernandocarrascozzo/"
@@ -557,7 +579,7 @@
           <a class="panel panel--interactive contact-card" href="https://pub.dev/packages/tideline" target="_blank"
             rel="noopener">
             <strong class="contact-card__label">pub.dev</strong>
-            <span class="contact-card__handle">pacote tideline</span>
+            <span class="contact-card__handle" data-i18n="contact.package">pacote tideline</span>
           </a>
         </div>
       </div>
@@ -565,10 +587,11 @@
   </main>
 
   <footer class="site-footer">
-    <p>© <span data-current-year>2026</span> Fernando Dias Carrascozzo. Feito com HTML, CSS e JS.</p>
+    <p>© <span data-current-year>2026</span> Fernando Dias Carrascozzo. <span data-i18n="footer.built">Feito com HTML,
+        CSS e JS.</span></p>
   </footer>
 
-  <button class="to-top" type="button" aria-label="Voltar ao topo">↑</button>
+  <button class="to-top" type="button" aria-label="Voltar ao topo" data-i18n-attr="aria-label:ui.top">↑</button>
 </body>
 
 </html>

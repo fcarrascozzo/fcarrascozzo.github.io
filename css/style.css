@@ -161,6 +161,7 @@ main:focus {
 .site-header__logo {
   font-family: var(--font-mono);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .site-header__logo span {
@@ -171,6 +172,12 @@ main:focus {
   display: flex;
   align-items: center;
   gap: 28px;
+}
+
+@media (max-width: 1000px) {
+  .site-nav {
+    gap: 16px;
+  }
 }
 
 .site-nav__link {
@@ -193,6 +200,45 @@ main:focus {
 
 .site-nav__link--cta:hover {
   background: var(--accent);
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.lang-switch__option {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.lang-switch__option:hover {
+  color: var(--text);
+}
+
+.lang-switch__option.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+html[lang="en"] [lang="pt-BR"],
+html[lang="pt-BR"] [lang="en"] {
+  display: none;
 }
 
 .menu-toggle {
@@ -469,9 +515,9 @@ main:focus {
 
 .about {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  gap: 50px;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: start;
+  gap: 48px 64px;
 }
 
 .about__text p {
@@ -480,15 +526,17 @@ main:focus {
   color: var(--muted);
 }
 
+.about__text p:last-child {
+  margin-bottom: 0;
+}
+
 .about__side {
-  display: grid;
-  justify-items: center;
-  gap: 22px;
+  display: contents;
 }
 
 .avatar {
-  width: 180px;
-  height: 180px;
+  width: 220px;
+  height: 220px;
   border: 3px solid var(--accent);
   border-radius: 50%;
   object-fit: cover;
@@ -497,9 +545,9 @@ main:focus {
 
 .stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-  width: 100%;
 }
 
 .stat {
@@ -1090,6 +1138,21 @@ main:focus {
     grid-template-columns: 1fr;
   }
 
+  .about {
+    gap: 28px;
+  }
+
+  .avatar {
+    order: -1;
+    justify-self: center;
+    width: 150px;
+    height: 150px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .about > *,
   .comparison > *,
   .experience > *,
@@ -1159,6 +1222,7 @@ main:focus {
   .hero__scroll,
   .hero__cursor,
   .hero__actions,
+  .lang-switch,
   .menu-toggle {
     display: none !important;
   }

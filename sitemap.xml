@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://fcarrascozzo.github.io/</loc>
+    <loc>https://fcarrascozzo.dev/</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://fcarrascozzo.github.io/notas/hlc-relogio-logico-hibrido.html</loc>
+    <loc>https://fcarrascozzo.dev/notas/hlc-relogio-logico-hibrido.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://fcarrascozzo.github.io/notas/outbox-e-recordstore.html</loc>
+    <loc>https://fcarrascozzo.dev/notas/outbox-e-recordstore.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://fcarrascozzo.github.io/notas/lww-e-tombstones.html</loc>
+    <loc>https://fcarrascozzo.dev/notas/lww-e-tombstones.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>

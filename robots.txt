@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fcarrascozzo.github.io/sitemap.xml
+Sitemap: https://fcarrascozzo.dev/sitemap.xml

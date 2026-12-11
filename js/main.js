@@ -24,8 +24,7 @@
     const target = document.querySelector("[data-typing]");
     if (!target || prefersReducedMotion) return;
 
-    const phrases = parsePhrases(target.dataset.phrases);
-    if (phrases.length === 0) return;
+    if (parsePhrases(target.dataset.phrases).length === 0) return;
 
     const delays = { typing: 80, erasing: 40, holding: 1500 };
     let phraseIndex = 0;
@@ -38,7 +37,11 @@
         return;
       }
 
-      const phrase = phrases[phraseIndex];
+      const phrases = parsePhrases(target.dataset.phrases);
+      if (phrases.length === 0) return;
+
+      const phrase = phrases[phraseIndex % phrases.length];
+      visibleLength = Math.min(visibleLength, phrase.length);
       target.textContent = phrase.slice(0, visibleLength);
 
       if (!isErasing && visibleLength === phrase.length) {
@@ -190,6 +193,7 @@
     queryAll('a[target="_blank"]').forEach((link) => {
       const hint = document.createElement("span");
       hint.className = "visually-hidden";
+      hint.dataset.i18n = "ui.newTab";
       hint.textContent = " (abre em nova aba)";
       link.append(hint);
     });
