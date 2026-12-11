@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Separei a outbox dos registros depois de usar de verdade | Fernando Dias Carrascozzo</title>
+  <meta name="description" content="Por que o Tideline separou Outbox e RecordStore depois de um teste de uso real.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b10'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' fill='%237c5cff' text-anchor='middle'%3EFC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header is-scrolled">
+    <a class="site-header__logo" href="../index.html">&lt;fernando<span>.dev</span> /&gt;</a>
+    <a class="post-back" href="../index.html#notas">← Todas as notas</a>
+  </header>
+
+  <main class="post" id="conteudo" tabindex="-1">
+    <article>
+      <p class="post__meta"><time datetime="2026-12-03">3 dez. 2026</time> · Tideline</p>
+      <h1 class="post__title">Separei a outbox dos registros depois de usar de verdade</h1>
+      <ul class="tags post__tags">
+        <li class="tag">Outbox</li>
+        <li class="tag">Arquitetura</li>
+        <li class="tag">Drift</li>
+      </ul>
+
+      <p>A primeira versão do Tideline tinha um <code>LocalStore</code> que guardava tudo: a fila de mutações, o estado de sync e os registros das entidades. Parecia simples. Aí testei o pacote num app de campo corporativo, que já tinha banco Drift com tabelas tipadas, e o desenho quebrou.</p>
+
+      <h2>O problema</h2>
+      <p>O padrão <em>transactional outbox</em> grava o dado e a mensagem no <strong>mesmo banco, na mesma transação</strong>. Mas se o <code>LocalStore</code> é dono dos registros, o app precisa entregar a ele os dados do domínio. Um adapter para um banco tipado viraria um store por entidade, e o app teria dois lugares onde o mesmo dado mora.</p>
+
+      <h2>A decisão</h2>
+      <p>Dividi o contrato em duas interfaces pequenas:</p>
+      <ul>
+        <li><code>Outbox</code>: a fila e o estado de sync, sem conhecer registros.</li>
+        <li><code>RecordStore</code>: o dado atual de cada entidade.</li>
+        <li><code>LocalStore</code>: herda as duas e só acrescenta o <code>applyLocal</code>, que grava o registro e enfileira a mutação num passo atômico.</li>
+      </ul>
+      <p>Agora um app com banco tipado implementa só a <code>Outbox</code> e chama <code>enqueue</code> dentro da própria transação, gravando o domínio do jeito que já grava. Um app sem banco usa o <code>InMemoryLocalStore</code>.</p>
+
+      <h2>O custo</h2>
+      <p>Foi pequeno, porque o <code>LocalStore</code> ainda não tinha consumidores: a suíte de testes de contrato se dividiu em <code>outboxContract</code> e <code>recordStoreContract</code>. Se isso tivesse sido descoberto depois do 1.0, seria uma quebra de API.</p>
+
+      <h2>Alternativas descartadas</h2>
+      <ul>
+        <li>Um <code>LocalStore</code> único dono dos registros: não serve a banco com tabelas tipadas.</li>
+        <li><code>LocalStore</code> síncrono: os adapters reais são assíncronos.</li>
+        <li>Guardar o status junto do JSON enviado ao servidor: o status é local ao aparelho.</li>
+      </ul>
+
+      <h2>Lição</h2>
+      <p>Debater o desenho no papel não mostrou o problema. Usar o pacote num app real mostrou, e isso aconteceu antes da primeira publicação. Dogfooding cedo é barato; depois do 1.0 seria uma quebra de API.</p>
+      <p class="post__links"><a href="https://pub.dev/packages/tideline" target="_blank" rel="noopener">Tideline no pub.dev ↗</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span data-current-year>2026</span> Fernando Dias Carrascozzo</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Por que o carimbo do Tideline ordena como texto | Fernando Dias Carrascozzo</title>
+  <meta name="description" content="Decisões de formato e limites do relógio lógico híbrido (HLC) do Tideline.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b10'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' fill='%237c5cff' text-anchor='middle'%3EFC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header is-scrolled">
+    <a class="site-header__logo" href="../index.html">&lt;fernando<span>.dev</span> /&gt;</a>
+    <a class="post-back" href="../index.html#notas">← Todas as notas</a>
+  </header>
+
+  <main class="post" id="conteudo" tabindex="-1">
+    <article>
+      <p class="post__meta"><time datetime="2026-11-29">29 nov. 2026</time> · Tideline</p>
+      <h1 class="post__title">Por que o carimbo do Tideline ordena como texto</h1>
+      <ul class="tags post__tags">
+        <li class="tag">HLC</li>
+        <li class="tag">Dart</li>
+        <li class="tag">Sync</li>
+      </ul>
+
+      <p>Num app offline-first, dois aparelhos editam o mesmo registro sem se falar. Quando eles sincronizam, alguém precisa dizer qual escrita veio depois. Relógio de parede não serve: aparelho com hora errada, relógio que volta no tempo, relógio que para. Usei um <strong>relógio lógico híbrido</strong> (HLC), que junta a hora física com um contador lógico.</p>
+
+      <h2>O formato</h2>
+      <p>O carimbo tem três partes: hora física em milissegundos (48 bits), contador (16 bits) e o <code>nodeId</code> do aparelho. Em texto:</p>
+      <pre><code>0000018c5f2a-0003-device_7</code></pre>
+      <p>São 12 dígitos hexadecimais, 4 de contador e o <code>nodeId</code>, tudo com largura fixa e hexadecimal minúsculo.</p>
+
+      <h2>Por que texto de largura fixa</h2>
+      <p>Com largura fixa, a ordem alfabética da string é igual à ordem de <code>compareTo</code>. Isso significa que dá para ordenar e comparar o carimbo como texto, inclusive dentro de uma coluna de banco, sem precisar decodificar nada.</p>
+      <p>O <code>nodeId</code> entra como último critério de desempate. Assim a ordem é total e determinística, mesmo quando dois aparelhos geram a mesma hora e o mesmo contador.</p>
+
+      <h2>Limite de deriva</h2>
+      <p>Um aparelho com relógio absurdamente adiantado poderia arrastar todos os outros para o futuro. Por isso um carimbo remoto além de 1 minuto de diferença é recusado com uma <code>HlcDriftException</code>. O limite é configurável em <code>maxDrift</code>.</p>
+      <p>Quando o contador de 16 bits estoura (mais de 65535 eventos no mesmo milissegundo), lança <code>HlcCounterOverflowException</code>.</p>
+
+      <h2>Quem decide a política</h2>
+      <p>O HLC não decide se espera 1 ms e tenta de novo ou se falha a sincronização. Quem decide é o motor de sync. Por isso as exceções são <code>Exception</code> e não <code>Error</code>, numa hierarquia <code>sealed</code>: o chamador pode se recuperar, e o compilador avisa se esquecer um caso.</p>
+
+      <h2>O que difere do paper</h2>
+      <ul>
+        <li>O paper descreve o carimbo só com hora e contador. O <code>nodeId</code> como terceiro componente é um acréscimo meu.</li>
+        <li>Diante de um carimbo fora dos limites, o paper ignora a mensagem. O Tideline lança uma exceção que o motor trata.</li>
+        <li>A unidade da hora física é milissegundos desde a época Unix, não um timestamp NTP de 64 bits.</li>
+      </ul>
+
+      <h2>Lição</h2>
+      <p>Escolher um formato que ordena sozinho custou quase nada e economizou muita lógica depois, no banco e nos testes. Vale decidir a representação pensando em quem vai comparar, não só em quem vai gerar.</p>
+      <p class="post__links"><a href="https://pub.dev/packages/tideline" target="_blank" rel="noopener">Tideline no pub.dev ↗</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span data-current-year>2026</span> Fernando Dias Carrascozzo</p>
+  </footer>
+</body>
+</html>

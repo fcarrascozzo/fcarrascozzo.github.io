@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Last-writer-wins e tombstones: quem vence e como apagar | Fernando Dias Carrascozzo</title>
+  <meta name="description" content="Como o Tideline decide qual escrita vence e por que um delete precisa virar dado.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b10'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' fill='%237c5cff' text-anchor='middle'%3EFC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header is-scrolled">
+    <a class="site-header__logo" href="../index.html">&lt;fernando<span>.dev</span> /&gt;</a>
+    <a class="post-back" href="../index.html#notas">← Todas as notas</a>
+  </header>
+
+  <main class="post" id="conteudo" tabindex="-1">
+    <article>
+      <p class="post__meta"><time datetime="2026-12-06">6 dez. 2026</time> · Tideline</p>
+      <h1 class="post__title">Last-writer-wins e tombstones: quem vence e como apagar</h1>
+      <ul class="tags post__tags">
+        <li class="tag">CRDT</li>
+        <li class="tag">Conflitos</li>
+        <li class="tag">Tombstone</li>
+      </ul>
+
+      <p>Dois aparelhos editam o mesmo registro. Um terceiro apaga. Tudo chega ao servidor fora de ordem, às vezes duplicado. Para todo mundo acabar vendo o mesmo resultado, a regra de conflito precisa ser <strong>determinística</strong> e <strong>idempotente</strong>.</p>
+
+      <h2>As quatro decisões</h2>
+      <ol>
+        <li><strong>LWW por HLC.</strong> Cada <code>(entity, entityId)</code> guarda o carimbo da última escrita aceita. Uma escrita nova só vence com carimbo <em>estritamente maior</em>.</li>
+        <li><strong>Tombstone.</strong> Um delete é uma escrita como as outras, com payload ausente, guardada com o carimbo.</li>
+        <li><strong>Resolução plugável.</strong> A interface <code>ConflictResolver</code> decide se a escrita que chega vence. O padrão é <code>LastWriterWins</code>.</li>
+        <li><strong>Um só ponto de decisão.</strong> O <code>RecordStore</code> aplica o resolver na hora de gravar, tanto para escrita local quanto para o pull.</li>
+      </ol>
+
+      <h2>Por que "estritamente maior"</h2>
+      <p>Se o carimbo é igual, não é um conflito: é a mesma mutação voltando pelo pull. Ignorá-la mantém tudo idempotente. Repetir não faz mal.</p>
+
+      <h2>Por que o delete vira dado</h2>
+      <p>Se um delete simplesmente remove a linha, um upsert mais velho que chega tarde <strong>ressuscita o registro</strong>, porque ninguém lembra que ele foi apagado. Guardando o tombstone com o carimbo, o upsert antigo perde e um mais novo recria o registro de forma correta.</p>
+
+      <h2>Um ponto só</h2>
+      <p>Antes eu tinha o <code>if</code> de conflito no <code>applyLocal</code> e outro no pull. Mover a decisão para dentro do <code>RecordStore</code> deixa a regra num único lugar, e um adapter futuro de banco só precisa implementar o mesmo contrato. Isso fechou um bug que a auditoria achou: o <code>applyLocal</code> de uma mutação mais velha sobrescrevia o registro mais novo.</p>
+
+      <h2>Limites assumidos</h2>
+      <ul>
+        <li>O resolver só responde "vence ou não". Guardar os dois valores de uma escrita concorrente exigiria que a leitura devolvesse um conjunto.</li>
+        <li>Os tombstones ficam para sempre. Apagá-los exige saber que todos os aparelhos viram a remoção, e isso depende do servidor.</li>
+      </ul>
+
+      <h2>Lição</h2>
+      <p>Nada aqui é novo: é um registro LWW de CRDT. O trabalho foi escolher o que fica <em>de fora</em> e documentar o limite, para o pacote não prometer mais do que entrega.</p>
+      <p class="post__links"><a href="https://pub.dev/packages/tideline" target="_blank" rel="noopener">Tideline no pub.dev ↗</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span data-current-year>2026</span> Fernando Dias Carrascozzo</p>
+  </footer>
+</body>
+</html>
