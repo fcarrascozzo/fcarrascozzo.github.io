@@ -21,6 +21,7 @@
   --transition-base: 0.3s;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  color-scheme: dark;
 }
 
 *,
@@ -57,6 +58,17 @@ a {
 
 ul {
   list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 code {
@@ -338,8 +350,10 @@ main:focus {
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
-.button:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .button--primary {
@@ -398,10 +412,12 @@ main:focus {
   transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
-.panel--interactive:hover {
-  transform: translateY(-5px);
-  border-color: var(--accent);
-  box-shadow: 0 16px 40px rgba(124, 92, 255, 0.18);
+@media (hover: hover) {
+  .panel--interactive:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 40px rgba(124, 92, 255, 0.18);
+  }
 }
 
 .chips,
@@ -422,9 +438,11 @@ main:focus {
   transition: background var(--transition-fast), transform var(--transition-fast);
 }
 
-.chip:hover {
-  background: var(--accent-border);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .chip:hover {
+    background: var(--accent-border);
+    transform: translateY(-2px);
+  }
 }
 
 .tag {
@@ -1047,6 +1065,21 @@ main:focus {
     font-size: 1.1rem;
   }
 
+  .site-header.is-scrolled {
+    background: var(--bg);
+    backdrop-filter: none;
+  }
+
+  .hero__glow {
+    right: -200px;
+    filter: none;
+    animation: none;
+  }
+
+  .site-footer {
+    padding: 34px 16px 90px;
+  }
+
   .section {
     padding: 80px 0;
   }
@@ -1057,8 +1090,100 @@ main:focus {
     grid-template-columns: 1fr;
   }
 
+  .about > *,
+  .comparison > *,
+  .experience > *,
+  .experience__jobs > * {
+    min-width: 0;
+  }
+
   .education {
     position: static;
+  }
+
+  .job,
+  .education {
+    padding: 20px;
+  }
+
+  .job__header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .job__identity {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .job__logo img {
+    height: 28px;
+    max-width: 110px;
+  }
+
+  .job__logo--light img {
+    height: 32px;
+    max-width: 56px;
+  }
+
+  .job__role {
+    padding-left: 16px;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #fff;
+    --bg-alt: #fff;
+    --card: #fff;
+    --border: #ccc;
+    --text: #111;
+    --text-soft: #222;
+    --muted: #444;
+    --accent: #3a2bb5;
+    --accent-2: #0b5f7a;
+    --chip-text: #222;
+    color-scheme: light;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  .site-header,
+  .scroll-progress,
+  .to-top,
+  .skip-link,
+  .hero__glow,
+  .hero__scroll,
+  .hero__cursor,
+  .hero__actions,
+  .menu-toggle {
+    display: none !important;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 24px 0;
+  }
+
+  .section {
+    padding: 28px 0;
+    break-inside: avoid-page;
+  }
+
+  .js .reveal {
+    opacity: 1;
+  }
+
+  .stat__value {
+    background: none;
+    color: #111;
+  }
+
+  .panel {
+    box-shadow: none;
   }
 }
 

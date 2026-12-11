@@ -33,6 +33,11 @@
     let isErasing = false;
 
     const step = () => {
+      if (document.hidden) {
+        setTimeout(step, delays.holding);
+        return;
+      }
+
       const phrase = phrases[phraseIndex];
       target.textContent = phrase.slice(0, visibleLength);
 
