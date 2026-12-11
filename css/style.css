@@ -923,8 +923,14 @@ html[lang="pt-BR"] [lang="en"] {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .contact-card {

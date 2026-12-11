@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Notas de engenharia | Fernando Dias Carrascozzo</title>
+    <link>https://fcarrascozzo.dev/</link>
+    <description>Decisões técnicas reais por trás do Tideline e de outros projetos.</description>
+    <language>pt-BR</language>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 -0300</lastBuildDate>
+    <atom:link href="https://fcarrascozzo.dev/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Last-writer-wins e tombstones: quem vence e como apagar</title>
+      <link>https://fcarrascozzo.dev/notas/lww-e-tombstones</link>
+      <guid isPermaLink="true">https://fcarrascozzo.dev/notas/lww-e-tombstones</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 -0300</pubDate>
+      <description>Como o Tideline decide qual escrita vence e por que um delete precisa virar dado.</description>
+    </item>
+    <item>
+      <title>Separei a outbox dos registros depois de usar de verdade</title>
+      <link>https://fcarrascozzo.dev/notas/outbox-e-recordstore</link>
+      <guid isPermaLink="true">https://fcarrascozzo.dev/notas/outbox-e-recordstore</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 -0300</pubDate>
+      <description>Por que o Tideline separou Outbox e RecordStore depois de um teste de uso real.</description>
+    </item>
+    <item>
+      <title>Por que o carimbo do Tideline ordena como texto</title>
+      <link>https://fcarrascozzo.dev/notas/hlc-relogio-logico-hibrido</link>
+      <guid isPermaLink="true">https://fcarrascozzo.dev/notas/hlc-relogio-logico-hibrido</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 -0300</pubDate>
+      <description>Decisões de formato e limites do relógio lógico híbrido (HLC) do Tideline.</description>
+    </item>
+  </channel>
+</rss>
