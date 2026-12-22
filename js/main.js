@@ -4,61 +4,9 @@
 
   const queryAll = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  const easeOutCubic = (progress) => 1 - Math.pow(1 - progress, 3);
-
-  const parsePhrases = (rawJson) => {
-    try {
-      const parsed = JSON.parse(rawJson);
-      return Array.isArray(parsed) ? parsed.filter((phrase) => typeof phrase === "string" && phrase) : [];
-    } catch {
-      return [];
-    }
-  };
-
   const initCurrentYear = () => {
     const target = document.querySelector("[data-current-year]");
     if (target) target.textContent = String(new Date().getFullYear());
-  };
-
-  const initTypingEffect = () => {
-    const target = document.querySelector("[data-typing]");
-    if (!target || prefersReducedMotion) return;
-
-    if (parsePhrases(target.dataset.phrases).length === 0) return;
-
-    const delays = { typing: 80, erasing: 40, holding: 1500 };
-    let phraseIndex = 0;
-    let visibleLength = 0;
-    let isErasing = false;
-
-    const step = () => {
-      if (document.hidden) {
-        setTimeout(step, delays.holding);
-        return;
-      }
-
-      const phrases = parsePhrases(target.dataset.phrases);
-      if (phrases.length === 0) return;
-
-      const phrase = phrases[phraseIndex % phrases.length];
-      visibleLength = Math.min(visibleLength, phrase.length);
-      target.textContent = phrase.slice(0, visibleLength);
-
-      if (!isErasing && visibleLength === phrase.length) {
-        isErasing = true;
-        setTimeout(step, delays.holding);
-        return;
-      }
-      if (isErasing && visibleLength === 0) {
-        isErasing = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-      }
-
-      visibleLength += isErasing ? -1 : 1;
-      setTimeout(step, isErasing ? delays.erasing : delays.typing);
-    };
-
-    step();
   };
 
   const initMobileMenu = () => {
@@ -145,22 +93,6 @@
     sections.forEach((section) => observer.observe(section));
   };
 
-  const animateCount = (element) => {
-    const target = Number(element.dataset.countTo);
-    if (!Number.isFinite(target)) return;
-
-    const duration = 1400;
-    const startTime = performance.now();
-
-    const frame = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      element.textContent = String(Math.round(target * easeOutCubic(progress)));
-      if (progress < 1) requestAnimationFrame(frame);
-    };
-
-    requestAnimationFrame(frame);
-  };
-
   const initReveal = () => {
     const elements = queryAll(".reveal");
     const showImmediately = !supportsIntersectionObserver || prefersReducedMotion;
@@ -170,16 +102,11 @@
       return;
     }
 
-    queryAll("[data-count-to]").forEach((counter) => {
-      counter.textContent = "0";
-    });
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-visible");
-          queryAll("[data-count-to]", entry.target).forEach(animateCount);
           observer.unobserve(entry.target);
         });
       },
@@ -200,7 +127,6 @@
   };
 
   initCurrentYear();
-  initTypingEffect();
   initMobileMenu();
   initScrollEffects();
   initActiveNavigation();
